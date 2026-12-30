@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 42">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#F1FBFF"/>
+      <stop offset=".28" stop-color="#B9E6FC"/>
+      <stop offset=".58" stop-color="#6BB8E8"/>
+      <stop offset=".83" stop-color="#9ED7F5"/>
+      <stop offset="1" stop-color="#4F9CD1"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#E9F8FF"/>
+      <stop offset=".48" stop-color="#438BBF"/>
+      <stop offset="1" stop-color="#1F4E78"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 3 Q3 2 3 5 L4 31 Q4 34 7 31 L13.5 24 L18.7 36 Q19.4 38 21.5 37 L25 35.4 Q27 34.5 26 32.5 L20.8 21 L30.2 18 Q32 17.4 30.4 15.8 Z"
+    fill="url(#glass)" stroke="url(#rim)" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M6.5 7.5 L7.2 23 M8.1 8.5 L23 15.7" fill="none" stroke="#FFF" stroke-opacity=".78" stroke-width="1.7" stroke-linecap="round"/>
+  <ellipse cx="9.5" cy="12.2" rx="1.5" ry="3.1" fill="#FFF" opacity=".8" transform="rotate(-23 9.5 12.2)"/>
+  <path d="M20.2 31.7 L22.1 35" stroke="#E8F8FF" stroke-opacity=".8" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
