@@ -1173,3 +1173,5 @@ main:not(.about-page) .hero + .section .about-strip{padding:clamp(16px,2vw,24px)
   .blog-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nav-search{width:32px;height:32px;padding:5px}
 }
+
+.about-page .about-strip p{margin-top:5px;font:400 15px/1.5 var(--sans)}

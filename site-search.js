@@ -31,7 +31,6 @@
   const count = dialog.querySelector('.search-count');
   function localUrl(path) {
     const url = new URL(path, location.href);
-    if (location.protocol === 'file:') url.searchParams.set('theme', document.documentElement.dataset.theme || 'light');
     return url.href;
   }
   function render() {

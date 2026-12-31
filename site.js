@@ -1,25 +1,31 @@
 (() => {
   const root = document.documentElement;
   const toggle = document.querySelector('.theme-toggle');
-  function syncLocalLinks() {
-    if (location.protocol !== 'file:') return;
-    document.querySelectorAll('a[href]').forEach(link => {
-      const url = new URL(link.href);
-      if (url.protocol === 'file:' && url.pathname.endsWith('.html')) {
-        url.searchParams.set('theme', root.dataset.theme);
-        link.href = url.href;
-      }
-    });
-  }
-  function updateToggle() {
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  let preference = null;
+  try {
+    const saved = localStorage.getItem('pop-theme');
+    if (saved === 'dark' || saved === 'light') preference = saved;
+  } catch (e) {}
+
+  function applyTheme() {
+    root.dataset.theme = preference || (systemTheme.matches ? 'dark' : 'light');
     if (!toggle) return;
     const dark = root.dataset.theme === 'dark';
     toggle.setAttribute('aria-pressed', String(dark));
     toggle.setAttribute('aria-label', dark ? 'Enable light mode' : 'Enable dark mode');
     toggle.querySelector('.theme-label').textContent = dark ? 'Light mode' : 'Dark mode';
-    syncLocalLinks();
   }
-  updateToggle();
+  applyTheme();
+  const onSystemChange = () => { if (!preference) applyTheme(); };
+  if (systemTheme.addEventListener) systemTheme.addEventListener('change', onSystemChange);
+  else systemTheme.addListener(onSystemChange);
+  window.addEventListener('storage', event => {
+    if (event.key !== 'pop-theme' && event.key !== null) return;
+    preference = event.newValue === 'dark' || event.newValue === 'light' ? event.newValue : null;
+    applyTheme();
+  });
+
   let feedbackTimer;
   const feedback = document.createElement('span');
   feedback.className = 'theme-feedback';
@@ -32,9 +38,9 @@
     toggle.classList.add('is-switching');
     clearTimeout(themeAnimationTimer);
     themeAnimationTimer = setTimeout(() => toggle.classList.remove('is-switching'), 500);
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('pop-theme', root.dataset.theme); } catch (e) {}
-    updateToggle();
+    preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('pop-theme', preference); } catch (e) {}
+    applyTheme();
     feedback.textContent = root.dataset.theme === 'dark' ? 'Dark mode on' : 'Light mode on';
     toggle.classList.add('show-feedback');
     clearTimeout(feedbackTimer);

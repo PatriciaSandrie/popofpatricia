@@ -3,9 +3,15 @@
 <title>Contact — Pop of Patricia</title>
 <meta name="description" content="Pop of Patricia, a personal creative space for visual ideas and projects.">
 <script>
-(function(){try{var q=location.protocol==='file:'?new URLSearchParams(location.search).get('theme'):null;document.documentElement.dataset.theme=(q||localStorage.getItem('pop-theme'))==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}})();
+(function(){
+  var preference = null;
+  try { preference = localStorage.getItem('pop-theme'); } catch (e) {}
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.theme =
+    preference === 'dark' || preference === 'light' ? preference : (systemDark ? 'dark' : 'light');
+})();
 </script>
-<link rel="icon" type="image/png" href="assets/mark.png"><link rel="stylesheet" href="styles.css?v=sitewide-search"></head>
+<link rel="icon" type="image/png" href="assets/mark.png"><link rel="stylesheet" href="styles.css?v=about-contact-socials"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="shell header-inner">
 <a class="brand" href="index.html" aria-label="Pop of Patricia home"><img class="brand-wordmark wordmark-light" src="assets/wordmark.png" alt="" width="1100" height="250"><img class="brand-wordmark wordmark-dark" src="assets/wordmark-dark-art.png" alt="" width="1493" height="330"></a>
@@ -54,4 +60,4 @@
 </main><footer class="site-footer"><div class="shell footer-inner">
 
 <div class="footer-links"><a href="blog.html">Blog</a><a href="about.html">About</a><a href="crochet.html">Crochet</a><a href="tech.html">Tech</a><a href="contact.html">Contact</a></div>
-</div></footer><script src="site.js?v=theme-motion" defer></script><script src="bubble-interaction.js?v=native-cursor" defer></script><script src="site-content.js?v=1" defer></script><script src="site-search.js?v=empty-search" defer></script></body></html>
+</div></footer><script src="site.js?v=system-theme" defer></script><script src="bubble-interaction.js?v=native-cursor" defer></script><script src="site-content.js?v=1" defer></script><script src="site-search.js?v=system-theme" defer></script></body></html>
